@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humanization Checklist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #059669; /* A rich, modern green */
+            --secondary-color: #8B5CF6; /* A vibrant purple for accents */
+            --background-color: #F9FAFB; /* A very light grey */
+            --card-background: #FFFFFF;
+            --text-color: #1F2937;
+            --subtle-text-color: #6B7280;
+            --border-color: #E5E7EB;
+            --success-bg: #ECFDF5;
+            --success-border: #10B981;
+        }
+
+        body {
+            font-family: 'Poppins', 'Tajawal', sans-serif;
+            background-color: var(--background-color );
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-background);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: var(--subtle-text-color);
+            margin-top: 8px;
+        }
+
+        .checklist-item {
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--secondary-color);
+            padding: 20px 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .checklist-item.done {
+            background-color: var(--success-bg);
+            border-left-color: var(--success-border);
+        }
+        
+        .checklist-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+        }
+
+        .item-content h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 5px 0;
+        }
+
+        .item-content p {
+            font-size: 0.95rem;
+            color: var(--subtle-text-color);
+            margin: 0;
+        }
+
+        .sign-off-button {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .sign-off-button:hover {
+            background: #7C3AED; /* Darker purple */
+        }
+
+        .checklist-item.done .sign-off-button {
+            background: var(--primary-color);
+        }
+        
+        .checklist-item.done .sign-off-button:hover {
+            background: #047857; /* Darker green */
+        }
+
+        .icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Humanization Checklist</h1>
+            <p>Crowd Management System - Ethical & Safety Sign-off</p>
+        </header>
+        
+        <div id="checklist"></div>
+    </div>
+
+    <script>
+        const checklistItems = [
+            { id: 1, title: 'Bias & Fairness Audit', description: 'Audited algorithms for bias against any demographic.', signed: false },
+            { id: 2, title: 'Cultural & Societal Dignity', description: 'System design reviewed and approved by religious and cultural scholars.', signed: false },
+            { id: 3, title: 'Mandatory Human Oversight', description: 'Critical alert-to-action pathways require human validation.', signed: false },
+            { id: 4, title: 'Data Privacy & Amanah', description: 'Data handling complies with the principle of holding data in trust (Amanah).', signed: false }
+        ];
+
+        const checklistContainer = document.getElementById('checklist');
+
+        function renderChecklist() {
+            checklistContainer.innerHTML = '';
+            checklistItems.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `checklist-item ${item.signed ? 'done' : ''}`;
+                
+                const buttonIcon = item.signed 
+                    ? `<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>`
+                    : `<svg class="icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L6.832 19.82a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897L16.863 4.487zm0 0L19.5 7.125" /></svg>`;
+
+                itemDiv.innerHTML = `
+                    <div class="item-content">
+                        <h3>${item.title}</h3>
+                        <p>${item.description}</p>
+                    </div>
+                    <button class="sign-off-button" data-id="${item.id}">
+                        ${buttonIcon}
+                        <span>${item.signed ? 'Signed' : 'Sign Off'}</span>
+                    </button>
+                `;
+                checklistContainer.appendChild(itemDiv );
+            });
+        }
+
+        checklistContainer.addEventListener('click', function(e) {
+            const button = e.target.closest('.sign-off-button');
+            if (button) {
+                const itemId = parseInt(button.getAttribute('data-id'));
+                const item = checklistItems.find(i => i.id === itemId);
+                if (item) {
+                    item.signed = !item.signed;
+                    // Save to localStorage to persist state on refresh
+                    localStorage.setItem('humanizationChecklist', JSON.stringify(checklistItems));
+                    renderChecklist();
+                }
+            }
+        });
+
+        // Load state from localStorage on initial render
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedState = localStorage.getItem('humanizationChecklist');
+            if (savedState) {
+                const savedItems = JSON.parse(savedState);
+                // Ensure the loaded data structure matches the default
+                if(savedItems.length === checklistItems.length) {
+                    checklistItems.forEach((item, index) => {
+                        item.signed = savedItems[index].signed;
+                    });
+                }
+            }
+            renderChecklist();
+        });
+    </script>
+</body>
+</html>
